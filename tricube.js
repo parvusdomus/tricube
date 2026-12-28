@@ -394,6 +394,8 @@ Hooks.on('ready', () => {
 
 
 Hooks.on('renderSettingsConfig', (app, el, data) => {
+  // v13+ passes an HTMLElement, older versions pass jQuery
+  el = $(el);
   // Insert color picker input
   el.find('[name="tricube.listHeaderBgColor"]').parent()
     .append(`<input type="color" value="${game.settings.get('tricube','listHeaderBgColor')}" data-edit="tricube.listHeaderBgColor">`)
@@ -425,8 +427,15 @@ Hooks.on('renderSettingsConfig', (app, el, data) => {
     .append(`<input type="color" value="${game.settings.get('tricube','tabHoverBgColor')}" data-edit="tricube.tabHoverBgColor">`)
   el.find('[name="tricube.tabHoverFontColor"]').parent()
     .append(`<input type="color" value="${game.settings.get('tricube','tabHoverFontColor')}" data-edit="tricube.tabHoverFontColor">`)
+
+  // v14 ignores data-edit, so copy the picked color into the text field
+  el.find('input[type="color"][data-edit]').on('input change', event => {
+    const picker = event.currentTarget;
+    el.find(`[name="${picker.dataset.edit}"]`).val(picker.value);
+  });
 });
 
+// v13+ passes an HTMLElement, older versions pass jQuery
 Hooks.on('renderChatLog', (app, html, data) => tricubeChat.chatListeners($(html)))
 
 Hooks.on('refreshToken', () => {
