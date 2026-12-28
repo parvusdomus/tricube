@@ -10,7 +10,9 @@ import tricubeChat from "./modules/chat.js";
 
 
 Hooks.once("init", function(){
-  document.getElementById("logo").src = "/systems/tricube/style/images/TT_Logo2.png";
+  // The logo element is absent on Foundry v14
+  // Longer-term I should find if there's an equivalent future-proof approach
+  document.getElementById("logo")?.setAttribute("src", "/systems/tricube/style/images/TT_Logo2.png");
   console.log("test | INITIALIZING TRICUBE CHARACTER SHEETS...");
   Actors.unregisterSheet("core", ActorSheet);
   Actors.registerSheet("tricube", TRICUBE_CHAR_SHEET, {
