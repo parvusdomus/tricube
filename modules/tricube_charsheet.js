@@ -62,6 +62,7 @@ export default class TRICUBE_CHAR_SHEET extends ActorSheet{
       actorData.Knacks = Knacks;
       this.actor.update ({ 'system.resources.afflictions.value': nAfflictions });
       actorData.settings = {
+        enableRank: game.settings.get("tricube", "enableRank"),
         enableKnacks: game.settings.get("tricube", "enableKnacks"),
         enableSubTraits: game.settings.get("tricube", "enableSubTraits"),
         enableSubStyles: game.settings.get("tricube", "enableSubStyles"),
