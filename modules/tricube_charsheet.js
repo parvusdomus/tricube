@@ -109,7 +109,7 @@ export default class TRICUBE_CHAR_SHEET extends ActorSheet{
       event.preventDefault();
       const header = event.currentTarget;
       const type = header.dataset.type;
-      const data = duplicate(header.dataset);
+      const data = foundry.utils.duplicate(header.dataset);
       const name = `${type.capitalize()}`;
       const itemData = {
         name: name,
