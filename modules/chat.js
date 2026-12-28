@@ -51,7 +51,7 @@ export default class tricubeChat {
         nDiff: difficulty,
         testResult: testResult
       };
-      renderTemplate(archivo_template, datos_template).then(
+      (foundry.applications.handlebars?.renderTemplate ?? renderTemplate)(archivo_template, datos_template).then(
         (contenido_Dialogo_chat)=> {
           message.update({id: messageId, content: contenido_Dialogo_chat})
       })

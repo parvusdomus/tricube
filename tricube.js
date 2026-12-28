@@ -10,20 +10,28 @@ import tricubeChat from "./modules/chat.js";
 
 
 Hooks.once("init", function(){
-  document.getElementById("logo").src = "/systems/tricube/style/images/TT_Logo2.png";
+  // The logo element is absent on Foundry v14
+  // Longer-term I should find if there's an equivalent future-proof approach
+  document.getElementById("logo")?.setAttribute("src", "/systems/tricube/style/images/TT_Logo2.png");
   console.log("test | INITIALIZING TRICUBE CHARACTER SHEETS...");
-  Actors.unregisterSheet("core", ActorSheet);
-  Actors.registerSheet("tricube", TRICUBE_CHAR_SHEET, {
+  // Fall back to the old globals on versions without the namespaced classes
+  const ActorsCollection = foundry.documents.collections?.Actors ?? Actors;
+  const ItemsCollection = foundry.documents.collections?.Items ?? Items;
+  const BaseActorSheet = foundry.appv1?.sheets?.ActorSheet ?? ActorSheet;
+  const BaseItemSheet = foundry.appv1?.sheets?.ItemSheet ?? ItemSheet;
+
+  ActorsCollection.unregisterSheet("core", BaseActorSheet);
+  ActorsCollection.registerSheet("tricube", TRICUBE_CHAR_SHEET, {
     makeDefault: true,
     types: ['Player']
   });
-  Actors.registerSheet("tricube", TRICUBE_CHALLENGE_SHEET, {
+  ActorsCollection.registerSheet("tricube", TRICUBE_CHALLENGE_SHEET, {
     makeDefault: true,
     types: ['Challenge']
   });
   console.log("test | INITIALIZING TRICUBE ITEM SHEETS...");
-  Items.unregisterSheet("core", ItemSheet);
-  Items.registerSheet("tricube", TRICUBE_ITEM_SHEET,{
+  ItemsCollection.unregisterSheet("core", BaseItemSheet);
+  ItemsCollection.registerSheet("tricube", TRICUBE_ITEM_SHEET,{
     makeDefault: true,
     types: ['perk','quirk','affliction','knack']
   });
@@ -392,6 +400,8 @@ Hooks.on('ready', () => {
 
 
 Hooks.on('renderSettingsConfig', (app, el, data) => {
+  // v13+ passes an HTMLElement, older versions pass jQuery
+  el = $(el);
   // Insert color picker input
   el.find('[name="tricube.listHeaderBgColor"]').parent()
     .append(`<input type="color" value="${game.settings.get('tricube','listHeaderBgColor')}" data-edit="tricube.listHeaderBgColor">`)
@@ -423,9 +433,16 @@ Hooks.on('renderSettingsConfig', (app, el, data) => {
     .append(`<input type="color" value="${game.settings.get('tricube','tabHoverBgColor')}" data-edit="tricube.tabHoverBgColor">`)
   el.find('[name="tricube.tabHoverFontColor"]').parent()
     .append(`<input type="color" value="${game.settings.get('tricube','tabHoverFontColor')}" data-edit="tricube.tabHoverFontColor">`)
+
+  // v14 ignores data-edit, so copy the picked color into the text field
+  el.find('input[type="color"][data-edit]').on('input change', event => {
+    const picker = event.currentTarget;
+    el.find(`[name="${picker.dataset.edit}"]`).val(picker.value);
+  });
 });
 
-Hooks.on('renderChatLog', (app, html, data) => tricubeChat.chatListeners(html))
+// v13+ passes an HTMLElement, older versions pass jQuery
+Hooks.on('renderChatLog', (app, html, data) => tricubeChat.chatListeners($(html)))
 
 Hooks.on('refreshToken', () => {
 

@@ -1,4 +1,4 @@
-export default class TRICUBE_CHAR_SHEET extends ActorSheet{
+export default class TRICUBE_CHAR_SHEET extends (foundry.appv1?.sheets?.ActorSheet ?? ActorSheet){
     static get defaultOptions() {
       let adjusted_height= 500;
       if (game.settings.get("tricube", "enableSubTraits")==true || game.settings.get("tricube", "enableSubStyles")==true){
@@ -109,7 +109,7 @@ export default class TRICUBE_CHAR_SHEET extends ActorSheet{
       event.preventDefault();
       const header = event.currentTarget;
       const type = header.dataset.type;
-      const data = duplicate(header.dataset);
+      const data = foundry.utils.duplicate(header.dataset);
       const name = `${type.capitalize()}`;
       const itemData = {
         name: name,
