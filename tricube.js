@@ -427,7 +427,7 @@ Hooks.on('renderSettingsConfig', (app, el, data) => {
     .append(`<input type="color" value="${game.settings.get('tricube','tabHoverFontColor')}" data-edit="tricube.tabHoverFontColor">`)
 });
 
-Hooks.on('renderChatLog', (app, html, data) => tricubeChat.chatListeners(html))
+Hooks.on('renderChatLog', (app, html, data) => tricubeChat.chatListeners($(html)))
 
 Hooks.on('refreshToken', () => {
 
