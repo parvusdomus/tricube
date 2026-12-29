@@ -326,8 +326,8 @@
 
 .challenge-difficulty {
     padding: 5px 0.5em 0px;
-    font-size: 1.2em;
-    font-weight: bold;
+    font-family: var(--font-name);
+    font-size: 1.5em;
     text-align: center;
     color: var(--header-font-color);
 }
