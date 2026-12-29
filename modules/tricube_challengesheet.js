@@ -11,6 +11,7 @@ export default class TRICUBE_CHALLENGE_SHEET extends ActorSheet{
     }
     getData() {
       const data = super.getData();
+      data.isGM = game.user.isGM;
       return data;
     }
 
