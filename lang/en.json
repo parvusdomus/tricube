@@ -21,6 +21,7 @@
     "TRI.difficulty.easy": "Easy",
     "TRI.difficulty.standard": "Standard",
     "TRI.difficulty.hard": "Hard",
+    "TRI.difficulty.cycle": "Click to cycle",
 
     "TRI.ui.perks": "Perks",
     "TRI.ui.quirks": "Quirks",
