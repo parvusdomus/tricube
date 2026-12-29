@@ -4,7 +4,7 @@ export default class TRICUBE_CHALLENGE_SHEET extends ActorSheet{
           classes: ["tricube", "sheet", "actor"],
           template: "systems/tricube/templates/actors/challenge.html",
           width: 600,
-          height: 505,
+          height: 530,
           tabs: [{ navSelector: ".sheet-tabs", contentSelector: ".sheet-body", initial: "general" }]
         });
   
@@ -19,6 +19,8 @@ export default class TRICUBE_CHALLENGE_SHEET extends ActorSheet{
 		  super.activateListeners(html);
       html.find('a.rank-change').click(this._onRankIncrease.bind(this));
       html.find('a.rank-change').contextmenu(this._onRankDecrease.bind(this));
+      html.find('a.trait-change').click(this._onTraitChange.bind(this));
+      html.find('a.difficulty-change').click(this._onDifficultyChange.bind(this));
       html.find('a.effort-change').contextmenu(this._onEffortIncrease.bind(this));
       html.find('a.effort-change').click(this._onEffortDecrease.bind(this));
     }
@@ -42,6 +44,26 @@ export default class TRICUBE_CHALLENGE_SHEET extends ActorSheet{
       rank--
       if (rank < 1){rank=1}
       await this.actor.update ({ 'system.rank': rank });
+      return;
+    }
+
+    async _onTraitChange(event, data)
+    {
+      event.preventDefault();
+      if (!this.isEditable) return;
+      const traits = ["", "Agile", "Brawny", "Crafty"];
+      const current = traits.indexOf(this.actor.system.trait ?? "");
+      await this.actor.update ({ 'system.trait': traits[(current + 1) % traits.length] });
+      return;
+    }
+
+    async _onDifficultyChange(event, data)
+    {
+      event.preventDefault();
+      if (!this.isEditable) return;
+      const difficulties = [4, 5, 6];
+      const current = difficulties.indexOf(this.actor.system.difficulty);
+      await this.actor.update ({ 'system.difficulty': difficulties[(current + 1) % difficulties.length] });
       return;
     }
 

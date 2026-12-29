@@ -61,6 +61,8 @@
                 }
             },
             "initiative": "0.99",
+            "difficulty": 5,
+            "trait": "",
             "traits": "",
             "rank": 1,
             "description": ""

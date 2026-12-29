@@ -11,6 +11,18 @@
     "TRI.resources.afflictions": "Afflictions",
     "TRI.resources.effort": "Effort",
 
+    "TRI.trait.agile": "Agile",
+    "TRI.trait.brawny": "Brawny",
+    "TRI.trait.crafty": "Crafty",
+    "TRI.trait.unset": "No trait set",
+    "TRI.trait.cycle": "Click to cycle",
+
+    "TRI.difficulty.label": "Difficulty",
+    "TRI.difficulty.easy": "Easy",
+    "TRI.difficulty.standard": "Standard",
+    "TRI.difficulty.hard": "Hard",
+    "TRI.difficulty.cycle": "Click to cycle",
+
     "TRI.ui.perks": "Perks",
     "TRI.ui.quirks": "Quirks",
     "TRI.ui.knacks": "Knacks",
