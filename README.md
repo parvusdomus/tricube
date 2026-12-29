@@ -59,6 +59,9 @@ On the Rank number:
     - Left click increases current value
     - Right Click Increases current value
 
+On the trait icon (beside Rank and tags), GM only:
+    - Left click cycles through unset (question mark icon), "Agile" (juggler icon), "Brawny" (strong man icon) and "Crafty" (brain icon)
+    - The trait is only a reminder for the GM. It doesn't affect dice rolls
 
 On Effort (heart):
     - Left click decreases current value
