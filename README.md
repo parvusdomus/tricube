@@ -59,13 +59,13 @@ On the Rank number:
     - Left click increases current value
     - Right Click Increases current value
 
-On the Difficulty (above Rank and tags), GM only:
+On the Difficulty (above Rank and tags):
     - Left click cycles through 4 (Easy), 5 (Standard) and 6 (Hard)
-    - The difficulty is only a reminder for the GM. It doesn't affect dice rolls
+    - The difficulty is only a reminder. It doesn't affect dice rolls
 
-On the trait icon (beside Rank and tags), GM only:
+On the trait icon (beside Rank and tags):
     - Left click cycles through unset (question mark icon), "Agile" (juggler icon), "Brawny" (strong man icon) and "Crafty" (brain icon)
-    - The trait is only a reminder for the GM. It doesn't affect dice rolls
+    - The trait is only a reminder. It doesn't affect dice rolls
 
 On Effort (heart):
     - Left click decreases current value
