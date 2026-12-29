@@ -150,11 +150,13 @@
         {{#if settings.enableRank}}
           <li><h1><a class="rank-change"><label>{{actor.system.rank}}</label></a></h1></li>
         {{/if}}
-        {{#if (eq actor.system.trait "Agile")}}<li><img src="systems/tricube/style/icons/juggler.svg" title="{{localize "TRI.trait.agile"}}"></li>
-        {{else if (eq actor.system.trait "Brawny")}}<li><img src="systems/tricube/style/icons/muscle-up.svg" title="{{localize "TRI.trait.brawny"}}"></li>
-        {{else if (eq actor.system.trait "Crafty")}}<li><img src="systems/tricube/style/icons/brain.svg" title="{{localize "TRI.trait.crafty"}}"></li>
-        {{else if isGM}}<li><img src="systems/tricube/style/icons/trait-unset.svg" title="{{localize "TRI.trait.unset"}}"></li>
+        {{#if isGM}}<a class="trait-change">{{/if}}
+        {{#if (eq actor.system.trait "Agile")}}<li><img src="systems/tricube/style/icons/juggler.svg" title="{{localize "TRI.trait.agile"}}{{#if isGM}}&#013;{{localize "TRI.trait.cycle"}}{{/if}}"></li>
+        {{else if (eq actor.system.trait "Brawny")}}<li><img src="systems/tricube/style/icons/muscle-up.svg" title="{{localize "TRI.trait.brawny"}}{{#if isGM}}&#013;{{localize "TRI.trait.cycle"}}{{/if}}"></li>
+        {{else if (eq actor.system.trait "Crafty")}}<li><img src="systems/tricube/style/icons/brain.svg" title="{{localize "TRI.trait.crafty"}}{{#if isGM}}&#013;{{localize "TRI.trait.cycle"}}{{/if}}"></li>
+        {{else if isGM}}<li><img src="systems/tricube/style/icons/trait-unset.svg" title="{{localize "TRI.trait.unset"}}&#013;{{localize "TRI.trait.cycle"}}"></li>
         {{/if}}
+        {{#if isGM}}</a>{{/if}}
         <li><input name="system.traits" type="text" value="{{actor.system.traits}}" placeholder='{{localize "TRI.ui.tag"}}' data-dtype="String"/></li>
       </ul>
       <div>

@@ -20,6 +20,7 @@ export default class TRICUBE_CHALLENGE_SHEET extends ActorSheet{
 		  super.activateListeners(html);
       html.find('a.rank-change').click(this._onRankIncrease.bind(this));
       html.find('a.rank-change').contextmenu(this._onRankDecrease.bind(this));
+      html.find('a.trait-change').click(this._onTraitChange.bind(this));
       html.find('a.effort-change').contextmenu(this._onEffortIncrease.bind(this));
       html.find('a.effort-change').click(this._onEffortDecrease.bind(this));
     }
@@ -43,6 +44,16 @@ export default class TRICUBE_CHALLENGE_SHEET extends ActorSheet{
       rank--
       if (rank < 1){rank=1}
       await this.actor.update ({ 'system.rank': rank });
+      return;
+    }
+
+    async _onTraitChange(event, data)
+    {
+      event.preventDefault();
+      if (!game.user.isGM) return;
+      const traits = ["", "Agile", "Brawny", "Crafty"];
+      const current = traits.indexOf(this.actor.system.trait ?? "");
+      await this.actor.update ({ 'system.trait': traits[(current + 1) % traits.length] });
       return;
     }
 
