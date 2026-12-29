@@ -325,9 +325,11 @@
 }
 
 .npctag {
+    display: flex;
+    align-items: center;
     list-style: none;
     margin: -0.5em 0px;
-    padding: 0px 0px 0px 0.5em;
+    padding: 0px 0.5em;
 }
 
 .npctag h1 {
@@ -341,6 +343,10 @@
     vertical-align: middle;
 }
 
+.npctag > li:last-child {
+    flex: 1;
+}
+
 .npctag img {
     width: 30px;
     height: 30px;
@@ -349,7 +355,7 @@
 }
 
 .npctag input {
-    width: 200%;
+    width: 100%;
     border-radius: 16px;
     text-align: center;
     background-color: var(--input-bg-color);
