@@ -17,6 +17,11 @@
     "TRI.trait.unset": "No trait set",
     "TRI.trait.cycle": "Click to cycle",
 
+    "TRI.difficulty.label": "Difficulty",
+    "TRI.difficulty.easy": "Easy",
+    "TRI.difficulty.standard": "Standard",
+    "TRI.difficulty.hard": "Hard",
+
     "TRI.ui.perks": "Perks",
     "TRI.ui.quirks": "Quirks",
     "TRI.ui.knacks": "Knacks",

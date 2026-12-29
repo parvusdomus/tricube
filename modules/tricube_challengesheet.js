@@ -4,7 +4,7 @@ export default class TRICUBE_CHALLENGE_SHEET extends ActorSheet{
           classes: ["tricube", "sheet", "actor"],
           template: "systems/tricube/templates/actors/challenge.html",
           width: 600,
-          height: 505,
+          height: 530,
           tabs: [{ navSelector: ".sheet-tabs", contentSelector: ".sheet-body", initial: "general" }]
         });
   

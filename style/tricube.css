@@ -324,6 +324,14 @@
     color: var(--tricube-input-text-color);
 }
 
+.challenge-difficulty {
+    padding: 5px 0.5em 0px;
+    font-size: 1.2em;
+    font-weight: bold;
+    text-align: center;
+    color: var(--header-font-color);
+}
+
 .npctag {
     display: flex;
     align-items: center;

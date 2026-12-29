@@ -146,6 +146,13 @@
       </ul>
     </section>
     <section class="right-section">
+      <div class="challenge-difficulty">
+        {{localize "TRI.difficulty.label"}}: {{actor.system.difficulty}}
+        {{#if (eq actor.system.difficulty 4)}}({{localize "TRI.difficulty.easy"}})
+        {{else if (eq actor.system.difficulty 5)}}({{localize "TRI.difficulty.standard"}})
+        {{else if (eq actor.system.difficulty 6)}}({{localize "TRI.difficulty.hard"}})
+        {{/if}}
+      </div>
       <ul class="npctag">
         {{#if settings.enableRank}}
           <li><h1><a class="rank-change"><label>{{actor.system.rank}}</label></a></h1></li>
